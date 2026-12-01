@@ -1,0 +1,17 @@
+/data/
+/python_packages/
+/node_modules/
+/test-results/
+/playwright-report/
+/.idea/
+/.vscode/
+/.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env
+.env.*
+!.env.example

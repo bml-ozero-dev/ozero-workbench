@@ -1,0 +1,100 @@
+/* gallery-layout.css — 图片工作区：大图库 | 图片编排 布局层
+ * 配套 gallery-layout.js（由它写入 #listingPane[data-gw-layout]）；必须放在 gallery-workspace.css 之后。
+ * 所有规则都挂在 data-gw-layout 上：脚本未运行或不在「图片工作区」时，页面保持原样。
+ */
+ 
+/* ---------- 1. 两栏骨架：图片区宽度 ≥ 820px ---------- */
+#listingPane[data-gw-layout="side"]>.workspace-pane-scroll{display:grid;grid-template-columns:var(--gw-lib-w,380px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px;align-items:start}
+/* 吸顶的大图库自成层叠上下文；层级须高于右侧吸顶条（32），组件内弹出的关系设置等浮层才不会被压住 */
+#listingPane[data-gw-layout="side"] #manualBusinessUpgrade{grid-column:1;grid-row:1/span 2;position:sticky;top:0;z-index:40;min-width:0;align-self:start}
+#listingPane[data-gw-layout="side"]>.workspace-pane-scroll>.workspace-image-extra:not(#manualSourceGallery){grid-column:2;grid-row:1;min-width:0}
+#listingPane[data-gw-layout="side"] #manualSourceGallery{grid-column:2;grid-row:2;min-width:0}
+#listingPane[data-gw-layout] #specnote{display:none}
+ 
+/* ---------- 2. 编排区外框 ---------- */
+#listingPane[data-gw-layout] .shared-gallery-wrap{margin-top:0;padding:0 18px 22px}
+#listingPane[data-gw-layout="stack"] .shared-gallery-wrap{margin-top:22px}
+#listingPane[data-gw-layout] .tmall-gallery{padding-bottom:84px}
+/* 拖动已用图片时出现的「拖到这里移除」：两栏时居中在编排列，不压在大图库上 */
+.gallery-usage-dragging #listingPane[data-gw-layout="side"] .shared-gallery-wrap>.gallery-remove-zone{left:var(--gw-arrange-cx,50%);width:min(620px,calc(var(--gw-arrange-w,680px) - 40px))}
+ 
+/* ---------- 3. 吸顶条：标题 / 当前链接 / 栏目标签（兼投放目标）/ 助手 ---------- */
+#listingPane .gw-arrange-bar{position:sticky;top:0;z-index:32;margin:0 -18px 16px;padding:12px 18px 0;background:var(--gw-zone,#eee9de);border-bottom:1px solid #c6bdab;box-shadow:0 8px 10px -12px #30382f66}
+#listingPane .gw-bar-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding-bottom:8px}
+#listingPane .gw-bar-title{flex:1 1 240px;min-width:0}
+#listingPane .gw-bar-title strong{display:block;font-size:18px;font-weight:650;color:var(--gw-ink,#30382f)}
+#listingPane .gw-bar-title span{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--gw-muted,#706b61)}
+#listingPane[data-gw-selection] .gw-bar-title span{color:#3f5a37;font-weight:600}
+#listingPane[data-gw-arrange-narrow]:not([data-gw-selection]) .gw-bar-title span{display:none}
+#listingPane .gw-bar-link{min-width:0}
+#listingPane .gw-bar-link .gw-link-picker{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:#5f584c;white-space:nowrap}
+#listingPane .gw-bar-link select{font:inherit;font-size:13px;min-width:0;max-width:300px;padding:7px 10px;background:#fffdf8;border:1px solid #9d7250;border-radius:6px;color:#3b2f24}
+#listingPane .gw-no-link{font-size:12px;color:#8a6b4f}
+#listingPane .gw-bar-assistant{flex:none;font:inherit;font-size:12px;padding:7px 11px;border:1px solid #9fae95;background:#f3f6ee;color:#3f5537;border-radius:6px;cursor:pointer}
+#listingPane .gw-bar-assistant:hover{background:#e6ecdf}
+#listingPane .gw-arrange-bar .usage-nav{position:static;margin:0;padding:6px 0 10px;border:0;background:transparent;gap:6px}
+#listingPane .gw-nav-sep{flex:none;font-size:11px;letter-spacing:.04em;color:#5d6f74;padding:0 2px}
+#listingPane .gw-nav-sep.is-link{margin-left:8px;padding-left:12px;border-left:2px solid #c1b49d;color:#8f6646}
+#listingPane[data-gw-layout="side"] .usage-nav .gw-to-library{display:none}
+#listingPane .usage-nav button.gw-drop-ready{outline:2px solid #657559;outline-offset:1px;background:#e7eedf;color:#30382f}
+ 
+/* ---------- 4. 两组：产品共用（冷色）| 当前链接（暖色） ---------- */
+#listingPane[data-gw-layout] .usage-group{padding:12px 12px 14px;border-radius:10px}
+#listingPane[data-gw-layout] .usage-group[data-group="shared"]{background:#e7ebec;border:1px solid #cbd5d7}
+#listingPane[data-gw-layout] .usage-group[data-group="link"]{background:#f2e9dd;border:1px solid #dccab4}
+#listingPane[data-gw-layout] .usage-group+.usage-group{margin-top:18px;padding-top:12px;border-top:1px solid #dccab4}
+#listingPane[data-gw-layout] .usage-group-title{margin:0 0 10px}
+#listingPane .gw-link-name{color:#7b5233}
+#listingPane[data-gw-layout] .gallery-link-heading{margin:0 0 10px}
+ 
+/* ---------- 5. 栏目卡片（白底图与主图、副图……同一种横向栏） ---------- */
+#listingPane[data-gw-layout] .usage-group .shared-gallery-block{padding:12px 14px 10px;scroll-margin-top:150px}
+#listingPane[data-gw-layout] .usage-group .shared-gallery-block+.shared-gallery-block{margin-top:10px}
+#listingPane[data-gw-layout] .usage-group .shared-gallery-label{padding:0 0 9px;margin:0 0 10px}
+#listingPane[data-gw-layout] .usage-group .gallery-strip{grid-auto-columns:144px;gap:10px;padding-bottom:10px}
+#listingPane[data-gw-layout] .usage-group .shared-gallery-block.is-empty:not(.detail-phone-block) .gallery-strip{min-height:84px;padding:12px}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb-cap{padding:6px 8px}
+ 
+/* 移除：卡片右上角小按钮（悬停/聚焦显示，触屏常显），不再每张占一行大按钮 */
+#listingPane[data-gw-layout] .usage-group .gallery-thumb{position:relative}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb:has(.gallery-usage-remove){padding-bottom:0}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb .gallery-usage-remove{position:absolute;top:6px;right:6px;z-index:3;display:grid;place-items:center;width:28px;height:28px;min-height:0;margin:0;padding:0;border-radius:50%;font-size:0;line-height:0;background:#fffaf4ee;border:1px solid #cdb7a3;color:#7d4f33;opacity:1;transition:opacity .12s}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb .gallery-usage-remove::before{content:'×';font-size:18px;line-height:1}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb:hover .gallery-usage-remove,#listingPane[data-gw-layout] .usage-group .gallery-thumb:focus-within .gallery-usage-remove{opacity:1}
+#listingPane[data-gw-layout] .usage-group .gallery-thumb .gallery-usage-remove:hover{background:#f3dccd;border-color:#a8653a}
+@media (hover:none){#listingPane[data-gw-layout] .usage-group .gallery-thumb .gallery-usage-remove{opacity:1}}
+ 
+/* 行操作：选中原图后出现「放入已选 N 张」为主按钮；「从图库选择」降为次要；「导入新图」为文字按钮 */
+#listingPane .gw-place{font:inherit;font-size:13px;min-height:35px;padding:7px 12px;border-radius:6px;border:1px solid #2f4a2a;background:#3f5a37;color:#fff;cursor:pointer;white-space:nowrap}
+#listingPane .gw-place[hidden]{display:none}
+#listingPane .gw-place:focus-visible{outline:2px solid #92734c;outline-offset:3px}
+#listingPane[data-gw-selection] .block-actions .gallery-uploader.library-source{background:#fffdf8;border-color:#c8beac;color:var(--gw-ink,#30382f)}
+#listingPane[data-gw-layout] .block-actions .gallery-uploader.gw-import{background:transparent;border-color:transparent;color:#6b6458;padding:7px 6px;text-decoration:underline;text-underline-offset:3px}
+ 
+/* ---------- 6. 详情图：手机预览与目录不再留大块空白 ---------- */
+#listingPane[data-gw-layout] .detail-phone-stage{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:14px}
+#listingPane[data-gw-layout] .detail-phone-preview{height:440px}
+#listingPane[data-gw-layout] .detail-phone-side{height:auto;max-height:440px;align-self:start;overflow:auto}
+#listingPane[data-gw-arrange-narrow] .detail-phone-stage{grid-template-columns:minmax(0,1fr)}
+#listingPane[data-gw-arrange-narrow] .detail-phone-preview{width:min(100%,320px);height:420px;margin:0 auto}
+ 
+/* ---------- 7. 图册助手：图片区内收成圆形按钮，不再压住栏目右下角操作；吸顶条内另有入口 ---------- */
+body.gw-images #assistantToggle{bottom:18px;right:18px;width:46px;height:46px;padding:0;gap:0;justify-content:center;border-radius:50%;font-size:0}
+body.gw-images #assistantToggle svg{width:21px;height:21px}
+ 
+/* ---------- 8. 手机宽度（图片区 < 560px） ---------- */
+#listingPane[data-gw-compact] .shared-gallery-wrap{padding:0 10px 18px}
+#listingPane[data-gw-compact] .gw-arrange-bar{position:relative;margin:0 -10px 12px;padding:10px 10px 0}
+#listingPane[data-gw-compact] .gw-bar-top{gap:8px}
+#listingPane[data-gw-compact] .gw-bar-title strong{font-size:16px}
+#listingPane[data-gw-compact] .gw-bar-title span{display:none}
+#listingPane[data-gw-compact] .gw-bar-assistant{display:none}
+#listingPane[data-gw-compact] .gw-bar-link .gw-link-picker{font-size:0;gap:0}
+#listingPane[data-gw-compact] .gw-bar-link{flex:1 1 100%}
+#listingPane[data-gw-compact] .gw-bar-link select{width:100%;max-width:none}
+#listingPane[data-gw-compact] .usage-group{padding:10px 8px 12px}
+#listingPane[data-gw-compact] .usage-group .shared-gallery-block{padding:10px}
+#listingPane[data-gw-compact] .usage-group .gallery-strip{grid-auto-columns:118px}
+#listingPane[data-gw-compact] .block-actions{width:100%}
+#listingPane[data-gw-compact] .gw-place{flex:1 1 100%}
+ 
